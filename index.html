@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF5FA">
+    <title>نور الأنبياء | قصص الأنبياء</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="top-ornament">۞ ✧ ۞ ✧ ۞ ✧ ۞</div>
+
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">☪</div>
+        <div>
+            <h1>نور الأنبياء</h1>
+            <p>قصص وعبر من حياة الأنبياء</p>
+        </div>
+    </div>
+
+    <div class="header-decoration">✧ ۞ ✧</div>
+    <button class="theme-decoration" aria-label="زخرفة">✦</button>
+</header>
+
+<section class="hero">
+
+    <div class="lantern lantern-right">🏮</div>
+    <div class="lantern lantern-left">🏮</div>
+
+    <div class="hero-content">
+        <span class="hero-label">🌙 مكتبة إيمانية</span>
+
+        <h2>رحلة بين قصص الأنبياء</h2>
+
+        <p>
+            اكتشف قصص الأنبياء، وتعلّم منها الصبر
+            والإيمان والحكمة والأخلاق الجميلة.
+        </p>
+
+        <button onclick="scrollToStories()" class="gold-button">
+            اكتشف القصص ←
+        </button>
+    </div>
+
+    <div class="hero-symbol">☪</div>
+    <div class="hero-mosque">🕌</div>
+    <div class="hero-stars">✦　✧　✦</div>
+</section>
+
+<div class="ornament-divider">❀ ۞ ❀</div>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>📖</span>
+            <strong id="totalStories">25</strong>
+            <small>قصة نبي</small>
+        </div>
+
+        <div class="stat-card">
+            <span>⭐</span>
+            <strong id="favoriteCount">0</strong>
+            <small>المفضلة</small>
+        </div>
+
+        <div class="stat-card">
+            <span>✅</span>
+            <strong id="readCount">0</strong>
+            <small>قصص قرأتها</small>
+        </div>
+
+    </section>
+
+    <section class="progress-section">
+        <div class="section-heading">
+            <h3>🌱 رحلتك في القراءة</h3>
+            <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+
+        <p>كل قصة تقرؤها تقرّبك من معرفة المزيد عن أنبياء الله.</p>
+        <div class="progress-decoration">✧ ❀ ✧</div>
+    </section>
+
+    <section class="stories-section" id="storiesSection">
+
+        <div class="section-heading">
+            <div>
+                <h3>📚 مكتبة الأنبياء</h3>
+                <p>اختر نبيًا لاكتشاف قصته</p>
+            </div>
+            <span class="library-decoration">🕌</span>
+        </div>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="ابحث عن اسم النبي..."
+                oninput="searchStories()"
+            >
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterStories('all',this)">كل القصص</button>
+            <button class="filter-btn" onclick="filterStories('read',this)">المقروءة</button>
+            <button class="filter-btn" onclick="filterStories('unread',this)">غير المقروءة</button>
+            <button class="filter-btn" onclick="filterStories('favorite',this)">⭐ المفضلة</button>
+        </div>
+
+        <div class="stories-grid" id="storiesGrid"></div>
+
+    </section>
+
+    <div class="ornament-divider">✧ ❀ ۞ ❀ ✧</div>
+
+    <section class="favorites-section">
+        <h3>⭐ قصصي المفضلة</h3>
+        <p>القصص التي حفظتها للعودة إليها.</p>
+        <div id="favoritesList"></div>
+        <div class="favorite-decoration">🌸 ✧ 🌸</div>
+    </section>
+
+</main>
+
+<section class="story-modal" id="storyModal">
+    <div class="modal-content">
+
+        <button class="close-button" onclick="closeStory()">✕</button>
+
+        <div class="modal-decoration">☪ ✧ ۞ ✧ ☪</div>
+
+        <div id="storyContent"></div>
+
+        <div class="modal-actions">
+            <button id="readButton" onclick="toggleRead()">✓ تحديد كمقروءة</button>
+            <button id="favoriteButton" onclick="toggleFavorite()">☆ أضف للمفضلة</button>
+        </div>
+
+        <div id="quizArea" class="quiz-area"></div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-ornament">۞ ✧ ۞ ✧ ۞</div>
+    <div class="footer-symbol">☪</div>
+    <h3>نور الأنبياء</h3>
+    <p>نتعلم من قصص الأنبياء، ونقتدي بأخلاقهم.</p>
+    <small>نور الأنبياء © 2026</small>
+    <div class="footer-flowers">🌸　✧　🌸</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
