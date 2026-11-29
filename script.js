@@ -632,3 +632,31 @@ function initializeApp() {
 }
 
 initializeApp();
+// تثبيت تطبيق نور الأنبياء
+let deferredPrompt;
+
+const installButton = document.getElementById("installButton");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+    if (!deferredPrompt) {
+        alert("افتحي قائمة Chrome ⋮ واختاري Install app أو تثبيت التطبيق.");
+        return;
+    }
+
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+});
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => console.log("Service Worker:", error));
+    });
+}
